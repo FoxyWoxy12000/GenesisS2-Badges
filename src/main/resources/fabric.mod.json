@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "genesiss2_badges",
+	"version": "${version}",
+	"name": "GenesisS2 Badges",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"FoxyWoxy"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "MIT",
+	"icon": "assets/genesiss2_badges/icon.png",
+	"environment": "server",
+	"entrypoints": {
+		"main": [
+			"net.foxywoxy.genesiss2_badges.GenesisS2Badges"
+		]
+	},
+	"mixins": [
+		"genesiss2_badges.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
