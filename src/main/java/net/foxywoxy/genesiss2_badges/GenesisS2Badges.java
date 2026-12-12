@@ -1,6 +1,11 @@
 package net.foxywoxy.genesiss2_badges;
 
 import net.fabricmc.api.ModInitializer;
+import net.foxywoxy.genesiss2_badges.badge.BadgeData;
+import net.foxywoxy.genesiss2_badges.badge.BadgeScanner;
+import net.foxywoxy.genesiss2_badges.badge.BadgeTriggers;
+import net.foxywoxy.genesiss2_badges.badge.LootBadges;
+import net.foxywoxy.genesiss2_badges.command.BadgeCommands;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -11,6 +16,11 @@ public class GenesisS2Badges implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		BadgeData.init();
+		BadgeTriggers.init();
+		BadgeScanner.init();
+		LootBadges.init();
+		BadgeCommands.init();
 		LOGGER.info("GenesisS2 Badges loaded");
 	}
 
