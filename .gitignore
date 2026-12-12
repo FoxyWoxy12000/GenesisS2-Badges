@@ -20,4 +20,5 @@ gradle-app.setting
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
 /run/
-/src/discord-bot/
+/src/Discord-Bot-Defaults/node_modules/
+/src/Discord-Bot-Defaults/package-lock.json

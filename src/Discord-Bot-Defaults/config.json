@@ -1,0 +1,19 @@
+{
+  "token": "YOUR_BOT_TOKEN",
+  "guildId": "YOUR_SERVER_ID",
+  "port": 3000,
+  "sharedSecret": "SAME_SECRET_AS_THE_MOD_CONFIG",
+  "completionRoleId": "BADGE_MASTER_ROLE_ID",
+  "badgeRoles": {
+    "dragon_slayr": "ROLE_ID",
+    "beaconeater": "ROLE_ID",
+    "h1ghsky1": "ROLE_ID",
+    "unsealed": "ROLE_ID",
+    "oink_oink": "ROLE_ID",
+    "withering": "ROLE_ID",
+    "bonded": "ROLE_ID",
+    "dark_knight": "ROLE_ID",
+    "end_fight_pve": "ROLE_ID",
+    "end_fight_pvp": "ROLE_ID"
+  }
+}
