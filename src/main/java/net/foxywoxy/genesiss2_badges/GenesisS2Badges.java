@@ -1,6 +1,7 @@
 package net.foxywoxy.genesiss2_badges;
 
 import net.fabricmc.api.ModInitializer;
+import net.foxywoxy.genesiss2_badges.EndFight.EndFightConfig;
 import net.foxywoxy.genesiss2_badges.badge.BadgeData;
 import net.foxywoxy.genesiss2_badges.badge.BadgeScanner;
 import net.foxywoxy.genesiss2_badges.badge.BadgeTriggers;
@@ -16,6 +17,7 @@ public class GenesisS2Badges implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		EndFightConfig.load();
 		BadgeData.init();
 		BadgeTriggers.init();
 		BadgeScanner.init();

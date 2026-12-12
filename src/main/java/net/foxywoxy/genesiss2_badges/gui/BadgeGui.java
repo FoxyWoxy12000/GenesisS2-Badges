@@ -38,6 +38,8 @@ public class BadgeGui extends SimpleGui {
             case WITHERING -> Items.WITHER_ROSE;
             case BONDED -> Items.LEAD;
             case DARK_KNIGHT -> Items.NETHERITE_CHESTPLATE;
+            case END_FIGHT_PVE -> Items.END_CRYSTAL;
+            case END_FIGHT_PVP -> Items.DIAMOND_SWORD;
         };
     }
 

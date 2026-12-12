@@ -8,7 +8,9 @@ public enum Badge {
     OINK_OINK("oink_oink", "Oink Oink", "Find Pigstep", 3000),
     WITHERING("withering", "Withering", "Obtain a wither rose in an official event or SMP", 2000),
     BONDED("bonded", "Bonded", "Team up with 3 people in an event or SMP", 2000),
-    DARK_KNIGHT("dark_knight", "Dark Knight", "Get a full set of netherite gear", 5000);
+    DARK_KNIGHT("dark_knight", "Dark Knight", "Get a full set of netherite gear", 5000),
+    END_FIGHT_PVE("end_fight_pve", "End Fight Participant (PvE)", "Take part in the PvE End fight", 2000),
+    END_FIGHT_PVP("end_fight_pvp", "End Fight Participant (PvP)", "Take part in the PvP End fight", 2000);
 
     public final String id;
     public final String displayName;
