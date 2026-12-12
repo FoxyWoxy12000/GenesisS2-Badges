@@ -1,5 +1,6 @@
 package net.foxywoxy.genesiss2_badges.command;
 
+import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.foxywoxy.genesiss2_badges.badge.Badge;
@@ -37,16 +38,32 @@ public final class BadgeCommands {
                                                                 StringArgumentType.getString(ctx, "badge")))))))
                         .then(Commands.literal("endfight")
                                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                                .then(Commands.literal("mode")
+                                .then(Commands.literal("config")
+                                        .then(Commands.literal("dualegg")
+                                                .executes(ctx -> {
+                                                    ctx.getSource().sendSuccess(() -> Component.literal(
+                                                            "Dual egg is " + (EndFightConfig.dualEgg() ? "ON" : "OFF")), false);
+                                                    return 1;
+                                                })
+                                                .then(Commands.argument("enabled", BoolArgumentType.bool())
+                                                        .executes(ctx -> setDualEgg(ctx.getSource(),
+                                                                BoolArgumentType.getBool(ctx, "enabled")))))))
+                                .then(Commands.literal("start")
+                                        .then(Commands.literal("pve")
+                                                .executes(ctx -> start(ctx.getSource(), EndFightConfig.Mode.PVE)))
+                                        .then(Commands.literal("pvp")
+                                                .executes(ctx -> start(ctx.getSource(), EndFightConfig.Mode.PVP))))
+                                .then(Commands.literal("stop")
+                                        .executes(ctx -> stop(ctx.getSource())))
+                                .then(Commands.literal("status")
                                         .executes(ctx -> {
                                             ctx.getSource().sendSuccess(() -> Component.literal(
-                                                    "End fight mode: " + EndFightConfig.mode()), false);
+                                                    (EndFightConfig.armed()
+                                                            ? "End fight ARMED (" + EndFightConfig.mode() + ")"
+                                                            : "No end fight armed, badges are off")
+                                                            + " | Dual egg: " + (EndFightConfig.dualEgg() ? "ON" : "OFF")), false);
                                             return 1;
-                                        })
-                                        .then(Commands.literal("pve")
-                                                .executes(ctx -> setMode(ctx.getSource(), EndFightConfig.Mode.PVE)))
-                                        .then(Commands.literal("pvp")
-                                                .executes(ctx -> setMode(ctx.getSource(), EndFightConfig.Mode.PVP)))))
+                                        }))
                         .then(Commands.literal("debug")
                                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                                 .then(Commands.literal("badges")
@@ -88,9 +105,22 @@ public final class BadgeCommands {
         return given;
     }
 
-    private static int setMode(CommandSourceStack source, EndFightConfig.Mode mode) {
-        EndFightConfig.setMode(mode);
-        source.sendSuccess(() -> Component.literal("End fight mode set to " + mode), true);
+    private static int start(CommandSourceStack source, EndFightConfig.Mode mode) {
+        EndFightConfig.start(mode);
+        source.sendSuccess(() -> Component.literal(
+                "End fight armed: " + mode + " (auto-disarms when the dragon dies)"), true);
+        return 1;
+    }
+
+    private static int stop(CommandSourceStack source) {
+        EndFightConfig.stop();
+        source.sendSuccess(() -> Component.literal("End fight disarmed, badges are off"), true);
+        return 1;
+    }
+
+    private static int setDualEgg(CommandSourceStack source, boolean enabled) {
+        EndFightConfig.setDualEgg(enabled);
+        source.sendSuccess(() -> Component.literal("Dual egg " + (enabled ? "ON" : "OFF")), true);
         return 1;
     }
 

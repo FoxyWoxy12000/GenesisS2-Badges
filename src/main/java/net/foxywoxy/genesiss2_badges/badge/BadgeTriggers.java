@@ -10,6 +10,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -31,7 +35,19 @@ public final class BadgeTriggers {
     // player uuid -> name (so the leaderboard works even if they log off)
     private static final Map<UUID, String> NAMES = new HashMap<>();
 
+    private static final int EGG_DELAY_TICKS = 220;
+    private record PendingEgg(ServerLevel level, int dueTick) {}
+    private static final List<PendingEgg> PENDING_EGGS = new ArrayList<>();
+
     public static void init() {
+        // Places queued eggs once their delay is up
+        ServerTickEvents.END_SERVER_TICK.register(server ->
+                PENDING_EGGS.removeIf(p -> {
+                    if (server.getTickCount() < p.dueTick()) return false;
+                    BlockPos pos = p.level().getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, BlockPos.ZERO);
+                    p.level().setBlockAndUpdate(pos, Blocks.DRAGON_EGG.defaultBlockState());
+                    return true;
+                }));
         // 1) Snapshot the dragon's health just before a hit
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
             if (entity.getType() == EntityType.ENDER_DRAGON) {
@@ -63,6 +79,11 @@ public final class BadgeTriggers {
             Map<UUID, Float> dealt = DAMAGE.remove(dragonId);
             UUID lastId = LAST_HITTER.remove(dragonId);
             if (dealt == null) dealt = Map.of();
+            // Not an official fight: no badges, no leaderboard
+            if (!EndFightConfig.armed()) {
+                dealt.keySet().forEach(NAMES::remove);
+                return;
+            }
 
             // Dragon Slayr: last hit only
             ServerPlayer killer = source.getEntity() instanceof ServerPlayer p
@@ -81,6 +102,10 @@ public final class BadgeTriggers {
 
             printLeaderboard(server, dealt);
             dealt.keySet().forEach(NAMES::remove);
+            if (EndFightConfig.dualEgg()) {
+                PENDING_EGGS.add(new PendingEgg(level, server.getTickCount() + EGG_DELAY_TICKS));
+            }
+            EndFightConfig.stop();
         });
     }
 
