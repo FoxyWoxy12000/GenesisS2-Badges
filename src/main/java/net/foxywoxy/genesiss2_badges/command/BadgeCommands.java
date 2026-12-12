@@ -47,7 +47,7 @@ public final class BadgeCommands {
                                                 })
                                                 .then(Commands.argument("enabled", BoolArgumentType.bool())
                                                         .executes(ctx -> setDualEgg(ctx.getSource(),
-                                                                BoolArgumentType.getBool(ctx, "enabled")))))))
+                                                                BoolArgumentType.getBool(ctx, "enabled"))))))
                                 .then(Commands.literal("start")
                                         .then(Commands.literal("pve")
                                                 .executes(ctx -> start(ctx.getSource(), EndFightConfig.Mode.PVE)))
@@ -63,7 +63,7 @@ public final class BadgeCommands {
                                                             : "No end fight armed, badges are off")
                                                             + " | Dual egg: " + (EndFightConfig.dualEgg() ? "ON" : "OFF")), false);
                                             return 1;
-                                        }))
+                                        })))
                         .then(Commands.literal("debug")
                                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                                 .then(Commands.literal("badges")

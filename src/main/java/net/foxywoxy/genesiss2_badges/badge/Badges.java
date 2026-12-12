@@ -1,5 +1,6 @@
 package net.foxywoxy.genesiss2_badges.badge;
 
+import net.foxywoxy.genesiss2_badges.discord.DiscordSync;
 import net.foxywoxy.genesiss2_badges.money.MoneyHook;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -25,5 +26,7 @@ public final class Badges {
                 Component.literal(player.getName().getString() + " earned the badge ")
                         .append(Component.literal(badge.displayName).withStyle(ChatFormatting.GOLD)),
                 false);
+        DiscordSync.sync(player);
+        CompletionTracker.check(player);
     }
 }
