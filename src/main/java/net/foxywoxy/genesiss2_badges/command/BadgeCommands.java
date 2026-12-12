@@ -28,7 +28,7 @@ public final class BadgeCommands {
                                                         List.of(ctx.getSource().getPlayerOrException())))
                                                 .then(Commands.argument("targets", EntityArgument.players())
                                                         .executes(ctx -> reset(ctx.getSource(),
-                                                                EntityArgument.getPlayers(ctx, "targets"))))))))));
+                                                                EntityArgument.getPlayers(ctx, "targets")))))))));
     }
 
     private static int open(CommandSourceStack source) {
