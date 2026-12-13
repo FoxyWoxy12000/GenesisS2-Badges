@@ -28,7 +28,9 @@ public final class LootBadges {
     // and Vaulted End vaults (Elytra) all pay out through loot tables.
     private static void registerLootRolls() {
         LootTableEvents.MODIFY_DROPS.register((table, context, drops) -> {
+            if (!BadgeSettings.on(BadgeSettings.Feature.LOOT)) return;              // NEW
             Entity who = context.getOptionalParameter(LootContextParams.THIS_ENTITY);
+            BadgeSettings.debug("Loot rolled {} for {}", drops, who);
 
             // For testing, uncomment to see every roll:
             // GenesisS2Badges.LOGGER.info("Loot rolled {} for {}", drops, who);
@@ -50,6 +52,7 @@ public final class LootBadges {
     // PATH 2: vanilla End City ships, where the elytra sits in an item frame.
     private static void registerItemFrames() {
         AttackEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
+            if (!BadgeSettings.on(BadgeSettings.Feature.LOOT)) return InteractionResult.PASS;
             if (player instanceof ServerPlayer sp
                     && sp.level() instanceof ServerLevel serverLevel
                     && entity instanceof ItemFrame frame

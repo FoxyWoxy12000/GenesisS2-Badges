@@ -64,16 +64,9 @@ public final class BadgeCommands {
                                                             + " | Dual egg: " + (EndFightConfig.dualEgg() ? "ON" : "OFF")), false);
                                             return 1;
                                         })))
-                        .then(Commands.literal("debug")
-                                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                                .then(Commands.literal("badges")
-                                        .then(Commands.literal("reset")
-                                                .executes(ctx -> reset(ctx.getSource(),
-                                                        List.of(ctx.getSource().getPlayerOrException())))
-                                                .then(Commands.argument("targets", EntityArgument.players())
-                                                        .executes(ctx -> reset(ctx.getSource(),
-                                                                EntityArgument.getPlayers(ctx, "targets")))))))));
+                ));
     }
+
 
     private static int open(CommandSourceStack source) {
         ServerPlayer player = source.getPlayer();
@@ -94,9 +87,9 @@ public final class BadgeCommands {
 
         int given = 0;
         for (ServerPlayer p : targets) {
-            if (BadgeData.has(p, badge)) continue;   // already owns it
+            if (BadgeData.has(p, badge)) continue;
             Badges.award(p, badge);
-            given++;
+            if (BadgeData.has(p, badge)) given++;     // only count it if it actually landed
         }
 
         final int total = given;

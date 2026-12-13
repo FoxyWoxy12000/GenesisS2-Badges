@@ -72,4 +72,9 @@ public final class DiscordConfig {
         if (excluded) data.completion_excluded_badges.add(badgeId);
         save();
     }
+
+    public static void setCompletionLimit(int limit) {
+        data.completion_limit = Math.max(0, limit);
+        save();
+    }
 }

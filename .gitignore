@@ -22,3 +22,6 @@ gradle-app.setting
 /run/
 /src/Discord-Bot-Defaults/node_modules/
 /src/Discord-Bot-Defaults/package-lock.json
+/src/Discord-Bot-Defaults/
+src/Discord-Bot-Defaults/config.json
+/src/Discord-Bot-Defaults/

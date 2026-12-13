@@ -23,6 +23,7 @@ public final class BadgeScanner {
 
     public static void init() {
         ServerTickEvents.END_SERVER_TICK.register(server -> {
+            if (!BadgeSettings.on(BadgeSettings.Feature.SCANNER)) return;      // NEW
             if (server.getTickCount() % INTERVAL_TICKS != 0) return;
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                 scan(player);
@@ -30,7 +31,7 @@ public final class BadgeScanner {
         });
     }
 
-    private static void scan(ServerPlayer player) {
+    public  static void scan(ServerPlayer player) {
         // Everything the player carries or wears
         List<ItemStack> stacks = new ArrayList<>();
         Inventory inv = player.getInventory();

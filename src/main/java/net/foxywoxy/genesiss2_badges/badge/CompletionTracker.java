@@ -17,6 +17,7 @@ import java.io.Reader;
 import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -80,5 +81,31 @@ public final class CompletionTracker {
                         .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD),
                 false);
         DiscordSync.sendCompletion(player, f.rank);
+    }
+
+    public static int count() {
+        return finishers.size();
+    }
+
+    public static List<String> describe() {
+        List<String> out = new ArrayList<>();
+        for (Finisher f : finishers) {
+            out.add("#" + f.rank + " " + f.name + " (" + Instant.ofEpochMilli(f.time) + ")");
+        }
+        return out;
+    }
+
+    public static boolean remove(String name) {
+        boolean removed = finishers.removeIf(f -> f.name.equalsIgnoreCase(name));
+        if (removed) {
+            for (int i = 0; i < finishers.size(); i++) finishers.get(i).rank = i + 1;  // close the gap
+            save();
+        }
+        return removed;
+    }
+
+    public static void clear() {
+        finishers.clear();
+        save();
     }
 }

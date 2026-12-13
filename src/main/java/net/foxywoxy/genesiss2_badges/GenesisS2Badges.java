@@ -4,6 +4,7 @@ import net.fabricmc.api.ModInitializer;
 import net.foxywoxy.genesiss2_badges.EndFight.EndFightConfig;
 import net.foxywoxy.genesiss2_badges.badge.*;
 import net.foxywoxy.genesiss2_badges.command.BadgeCommands;
+import net.foxywoxy.genesiss2_badges.command.DebugCommands;
 import net.foxywoxy.genesiss2_badges.command.LinkCommands;
 import net.foxywoxy.genesiss2_badges.discord.DiscordConfig;
 import net.foxywoxy.genesiss2_badges.discord.DiscordSync;
@@ -27,6 +28,8 @@ public class GenesisS2Badges implements ModInitializer {
 		CompletionTracker.load();
 		DiscordSync.init();
 		LinkCommands.init();
+		DebugCommands.init();
+		BadgeSettings.load();
 		LOGGER.info("GenesisS2 Badges loaded");
 	}
 

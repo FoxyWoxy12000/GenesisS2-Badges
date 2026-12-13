@@ -151,4 +151,26 @@ public final class BadgeTriggers {
             rank++;
         }
     }
+    /** Debug: print the live damage board for every dragon being tracked. */
+    public static int printLive(MinecraftServer server) {
+        int shown = 0;
+        for (Map<UUID, Float> dealt : DAMAGE.values()) {
+            if (dealt.isEmpty()) continue;
+            printLeaderboard(server, dealt);
+            shown++;
+        }
+        return shown;
+    }
+
+    /** Debug: forget all tracked damage (e.g. after a bugged fight). */
+    public static void clearDamage() {
+        DAMAGE.clear();
+        HEALTH_BEFORE.clear();
+        LAST_HITTER.clear();
+        NAMES.clear();
+    }
+
+    public static int trackedDragons() {
+        return DAMAGE.size();
+    }
 }

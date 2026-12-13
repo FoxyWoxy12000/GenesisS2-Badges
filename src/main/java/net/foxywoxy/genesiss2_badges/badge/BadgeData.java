@@ -72,4 +72,30 @@ public final class BadgeData {
         player.removeAttached(FLAGS);
         player.removeAttached(EARNED);
     }
+
+    public static boolean revoke(ServerPlayer player, Badge badge) {
+        return removeFrom(player, BADGES, badge.id);
+    }
+
+    public static List<String> flags(ServerPlayer player) {
+        return player.getAttachedOrElse(FLAGS, List.of());
+    }
+
+    public static boolean clearFlag(ServerPlayer player, String flag) {
+        return removeFrom(player, FLAGS, flag);
+    }
+
+    public static void setEarned(ServerPlayer player, long cents) {
+        player.setAttached(EARNED, Math.max(0, cents));
+    }
+
+    private static boolean removeFrom(ServerPlayer player, AttachmentType<List<String>> type, String value) {
+        List<String> current = player.getAttachedOrElse(type, List.of());
+        if (!current.contains(value)) return false;
+
+        List<String> next = new ArrayList<>(current);
+        next.remove(value);
+        player.setAttached(type, next);
+        return true;
+    }
 }
